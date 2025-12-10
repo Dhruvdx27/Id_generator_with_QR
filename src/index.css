@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: heading;
+  src: url(./LondonBetween-Regular.ttf);
+}
+/* 🟩 Base toast container */
+.Toastify__toast {
+  border-radius: 10px;
+  font-weight: 600;
+  color: black !important;
+  backdrop-filter: blur(8px);
+  animation: toastFadeIn 0.4s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ✅ SUCCESS TOAST — Gold + Teal Pulse */
+.Toastify__toast--success {
+  background: linear-gradient(135deg, #FFD700, #FFF7C0);
+  color: black !important;
+  box-shadow: 0 0 25px rgba(20, 184, 166, 0.6);
+  border: 1px solid rgba(20, 184, 166, 0.4);
+  animation: tealPulse 1.5s ease-in-out;
+}
+
+/* ❌ ERROR TOAST — Red Pulse */
+.Toastify__toast--error {
+  background: linear-gradient(135deg, #FF4D4D, #FFB6B6);
+  color:black !important;
+  box-shadow: 0 0 25px rgba(255, 77, 77, 0.7);
+  border: 1px solid rgba(255, 100, 100, 0.4);
+  animation: redPulse 1.5s ease-in-out;
+}
+
+/* ✨ Pulse Animations */
+@keyframes tealPulse {
+  0% { box-shadow: 0 0 5px rgba(20, 184, 166, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(20, 184, 166, 0.9); }
+  100% { box-shadow: 0 0 5px rgba(20, 184, 166, 0.3); }
+}
+
+@keyframes redPulse {
+  0% { box-shadow: 0 0 5px rgba(255, 77, 77, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(255, 77, 77, 1); }
+  100% { box-shadow: 0 0 5px rgba(255, 77, 77, 0.3); }
+}
+
+/* 🧊 Smooth slide-in/out motion */
+.Toastify__slide-enter--top-right {
+  animation: slideIn 0.9s ease-out forwards;
+}
+.Toastify__slide-exit--top-right {
+  animation: fadeOut 0.9s ease-in forwards;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(30%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateX(20%); }
+}
+
+/* 💨 General fade-in for toast */
+@keyframes toastFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
